@@ -1,0 +1,8 @@
+.site-footer { display: grid; gap: 1rem; justify-items: center; padding: 3rem 5%; background: var(--color-surface); }
+.newsletter { display: grid; gap: .75rem; }
+.newsletter > div { display: flex; gap: .5rem; }
+.newsletter input, .newsletter button, .button { padding: .7rem 1rem; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0008; }
+.modal { position: relative; width: min(90vw, 32rem); padding: 2rem; background: white; }
+.modal__close { position: absolute; top: .5rem; right: .5rem; }
+@media (max-width: 600px) { .site-header { align-items: flex-start; flex-direction: column; gap: 1rem; } .site-header nav { flex-wrap: wrap; gap: .75rem; } }

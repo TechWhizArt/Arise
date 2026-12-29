@@ -1,0 +1,13 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #171817;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-text: #171817;
+  --color-muted: #747572;
+  --color-surface: #f1f1ed;
+  --color-border: #deded9;
+  --content-width: 1320px;
+}

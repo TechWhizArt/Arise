@@ -1,0 +1,8 @@
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.product-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--color-surface); }
+.product-card a { text-decoration: none; }
+.product-card h3 { font-size: 1rem; font-weight: 500; }
+.product-gallery { display: grid; gap: .75rem; }
+.product-gallery img { width: 100%; }
+.size-selector, .color-selector { display: flex; gap: .5rem; border: 0; padding: 0; }
+.empty-state { color: var(--color-muted); }

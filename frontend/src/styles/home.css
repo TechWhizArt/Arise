@@ -1,0 +1,11 @@
+.hero-section, .editorial-section { position: relative; min-height: 24rem; display: grid; place-items: center; padding: 3rem 1.5rem; background: var(--color-surface); }
+.hero-section img, .editorial-section > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-section__content, .editorial-section > div { position: relative; z-index: 1; }
+.gender-section, .featured-collections__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.gender-card, .featured-collections__grid > a { position: relative; min-height: 18rem; display: grid; place-items: center; overflow: hidden; background: var(--color-surface); }
+.gender-card img, .featured-collections__grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gender-card span, .featured-collections__grid span { position: relative; z-index: 1; }
+.new-arrivals, .featured-collections, .reviews-section { padding: 3rem 5%; }
+
+
+
