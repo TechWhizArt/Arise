@@ -1,5 +1,7 @@
-
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import ColorSelector from './ColorSelector'
+import '../../styles/products.css'
 
 const BACKEND_URL =
     import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
@@ -15,6 +17,9 @@ function getImageUrl(imageUrl) {
 }
 
 export default function ProductCard({ product }) {
+    const [color, setColor] = useState(product?.colors?.[0])
+    const [index, setIndex] = useState(0)
+
     if (!product) return null
 
     const {
@@ -24,46 +29,67 @@ export default function ProductCard({ product }) {
         price,
         imageUrl,
         averageRating,
-        reviewCount
+        reviewCount,
+        colors = [],
+        images = [],
+        bestSeller
     } = product
 
+    const photos = color?.images?.length ? color.images
+        : images?.length ? images : [imageUrl]
+    const link = `/products/${slug || id}`
+    const stars = Math.round(averageRating ?? 0)
+
     return (
-        <article className="product-card">
-            <Link
-                to={`/products/${slug || id}`}
-                className="product-card__link"
-            >
-                <div className="product-card__image-container">
+        <article className="shop-card">
+            <div className="shop-card__media">
+                <Link to={link}>
                     <img
-                        src={getImageUrl(imageUrl)}
+                        src={getImageUrl(photos[index % photos.length])}
                         alt={name}
-                        className="product-card__image"
                         loading="lazy"
                         onError={(event) => {
                             event.currentTarget.onerror = null
                             event.currentTarget.src = '/placeholder-product.png'
                         }}
                     />
-                </div>
+                </Link>
 
-                <div className="product-card__info">
-                    <h3 className="product-card__name">
-                        {name}
-                    </h3>
+                {bestSeller && <span className="shop-badge">Best seller</span>}
 
-                    <p className="product-card__price">
-                        ₹{Number(price ?? 0).toLocaleString('en-IN')}
-                    </p>
+                {photos.length > 1 && (
+                    <button
+                        type="button"
+                        className="shop-next"
+                        aria-label="Next photo"
+                        onClick={() => setIndex((index + 1) % photos.length)}
+                    >
+                        ›
+                    </button>
+                )}
+            </div>
 
-                    <div className="product-card__rating">
-                        <span>★</span>
-                        <span>{Number(averageRating ?? 0).toFixed(1)}</span>
-                        <span className="product-card__reviews">
-                            ({reviewCount ?? 0} reviews)
-                        </span>
-                    </div>
-                </div>
-            </Link>
+            <h3><Link to={link}>{name}</Link></h3>
+
+            <p className="shop-price">
+                ₹{Number(price ?? 0).toLocaleString('en-IN')}
+            </p>
+
+            {colors?.length > 0 && (
+                <ColorSelector
+                    colors={colors}
+                    selected={color}
+                    onSelect={(c) => {
+                        setColor(c)
+                        setIndex(0)
+                    }}
+                />
+            )}
+
+            <div className="shop-rating">
+                <span>{'★'.repeat(stars)}{'☆'.repeat(5 - stars)}</span>
+                <span>({reviewCount ?? 0})</span>
+            </div>
         </article>
     )
 }
