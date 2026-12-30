@@ -1,3 +1,13 @@
-export default function AnnouncementBar({ message = 'Welcome to Arise' }) {
-  return <div className="announcement-bar">{message}</div>
+function AnnouncementBar() {
+  return (
+      <div className="announcement-bar">
+        <p>
+          FREE SHIPPING ON ORDERS ABOVE ₹1,499
+          <span className="announcement-divider">•</span>
+          NEW SEASON, NEW ENERGY
+        </p>
+      </div>
+  )
 }
+
+export default AnnouncementBar
