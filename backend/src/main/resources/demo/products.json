@@ -84,7 +84,7 @@
       "categorySlug": "men-compression",
       "basePrice": 899.00,
       "featured": true,
-      "imageUrl": "images/menblack.jpg",
+      "imageUrl": "/images/menblack.jpg",
       "variants": [
         {
           "sku": "AR-MCT-BLK-S",
@@ -132,7 +132,7 @@
       "categorySlug": "men-hoodies",
       "basePrice": 1499.00,
       "featured": true,
-      "imageUrl": "images/menblack.jpg",
+      "imageUrl": "/images/menblack.jpg",
       "variants": [
         {
           "sku": "AR-MH-BLK-M",
@@ -180,7 +180,7 @@
       "categorySlug": "men-joggers",
       "basePrice": 1199.00,
       "featured": true,
-      "imageUrl": "images/menblack.jpg",
+      "imageUrl": "/images/menblack.jpg",
       "variants": [
         {
           "sku": "AR-MJ-BLK-S",
@@ -221,7 +221,7 @@
       "categorySlug": "men-henleys",
       "basePrice": 999.00,
       "featured": false,
-      "imageUrl": "images/menblack.jpg",
+      "imageUrl": "/images/menblack.jpg",
       "variants": [
         {
           "sku": "AR-MHE-BLK-M",
@@ -255,7 +255,7 @@
       "categorySlug": "women-compression",
       "basePrice": 849.00,
       "featured": true,
-      "imageUrl": "images/womanblack.jpeg",
+      "imageUrl": "/images/womanblack.jpeg",
       "variants": [
         {
           "sku": "AR-WCT-BLK-XS",
@@ -296,7 +296,7 @@
       "categorySlug": "women-hoodies",
       "basePrice": 1399.00,
       "featured": true,
-      "imageUrl": "images/womanblack.jpeg",
+      "imageUrl": "/images/womanblack.jpeg",
       "variants": [
         {
           "sku": "AR-WH-BLK-S",
@@ -337,7 +337,7 @@
       "categorySlug": "women-joggers",
       "basePrice": 1099.00,
       "featured": false,
-      "imageUrl": "images/womanblack.jpeg",
+      "imageUrl": "/images/womanblack.jpeg",
       "variants": [
         {
           "sku": "AR-WJ-BLK-XS",
@@ -371,7 +371,7 @@
       "categorySlug": "women-henleys",
       "basePrice": 899.00,
       "featured": false,
-      "imageUrl": "images/womanwhite.avif",
+      "imageUrl": "/images/womanwhite.avif",
       "variants": [
         {
           "sku": "AR-WHE-WHT-XS",

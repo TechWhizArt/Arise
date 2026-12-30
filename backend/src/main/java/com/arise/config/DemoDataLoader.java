@@ -3,6 +3,7 @@ package com.arise.config;
 
 import com.arise.entity.Category;
 import com.arise.entity.Product;
+import com.arise.entity.ProductImage;
 import com.arise.entity.ProductVariant;
 import com.arise.entity.Inventory;
 
@@ -11,7 +12,6 @@ import tools.jackson.databind.json.JsonMapper;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -56,13 +56,14 @@ public class DemoDataLoader implements CommandLineRunner {
             System.out.println("       ARISE DEMO DATA");
             System.out.println("================================");
 
-            Map<String, Category> categories = loadCategories(
-                    catalog.categories()
-            );
+            Map<String, Category> categories =
+                    loadCategories(catalog.categories());
 
             int insertedProducts = 0;
             int skippedProducts = 0;
             int insertedVariants = 0;
+            int insertedImages = 0;
+            int updatedImages = 0;
 
             for (ProductData data : catalog.products()) {
 
@@ -71,6 +72,12 @@ public class DemoDataLoader implements CommandLineRunner {
                 if (category == null) {
                     throw new IllegalStateException(
                             "Category not found: " + data.categorySlug()
+                    );
+                }
+
+                if (data.imageUrl() == null || data.imageUrl().isBlank()) {
+                    throw new IllegalStateException(
+                            "Image URL missing for product: " + data.name()
                     );
                 }
 
@@ -91,12 +98,40 @@ public class DemoDataLoader implements CommandLineRunner {
                     product.setCategory(category);
 
                     entityManager.persist(product);
+                    entityManager.flush();
 
                     insertedProducts++;
 
                     System.out.println(
                             "Inserted product: " + data.name()
                     );
+
+                    // Create variants and inventory only for new products.
+                    for (VariantData variantData : data.variants()) {
+
+                        ProductVariant variant = new ProductVariant();
+
+                        variant.setProduct(product);
+                        variant.setSku(variantData.sku());
+                        variant.setColor(variantData.color());
+                        variant.setSize(variantData.size());
+                        variant.setPrice(variantData.price());
+                        variant.setActive(true);
+
+                        entityManager.persist(variant);
+
+                        Inventory inventory = new Inventory();
+
+                        inventory.setVariant(variant);
+                        inventory.setAvailableQuantity(variantData.stock());
+                        inventory.setReservedQuantity(0);
+
+                        entityManager.persist(inventory);
+
+                        variant.setInventory(inventory);
+
+                        insertedVariants++;
+                    }
 
                 } else {
 
@@ -105,37 +140,16 @@ public class DemoDataLoader implements CommandLineRunner {
                     System.out.println(
                             "Existing product: " + data.name()
                     );
-
-                    continue;
                 }
 
-                for (VariantData variantData : data.variants()) {
+                // Process images for BOTH new and existing products.
+                boolean imageInserted =
+                        addOrUpdatePrimaryImage(product, data);
 
-                    ProductVariant variant =
-                            new ProductVariant();
-
-                    variant.setProduct(product);
-                    variant.setSku(variantData.sku());
-                    variant.setColor(variantData.color());
-                    variant.setSize(variantData.size());
-                    variant.setPrice(variantData.price());
-                    variant.setActive(true);
-
-                    entityManager.persist(variant);
-
-                    Inventory inventory = new Inventory();
-
-                    inventory.setVariant(variant);
-                    inventory.setAvailableQuantity(
-                            variantData.stock()
-                    );
-                    inventory.setReservedQuantity(0);
-
-                    entityManager.persist(inventory);
-
-                    variant.setInventory(inventory);
-
-                    insertedVariants++;
+                if (imageInserted) {
+                    insertedImages++;
+                } else {
+                    updatedImages++;
                 }
             }
 
@@ -146,10 +160,65 @@ public class DemoDataLoader implements CommandLineRunner {
             System.out.println("Products inserted: " + insertedProducts);
             System.out.println("Products skipped: " + skippedProducts);
             System.out.println("Variants inserted: " + insertedVariants);
+            System.out.println("Images inserted: " + insertedImages);
+            System.out.println("Images already present: " + updatedImages);
             System.out.println("--------------------------------");
             System.out.println("ARISE DEMO DATA LOADING COMPLETE");
             System.out.println("================================\n");
         }
+    }
+
+    private boolean addOrUpdatePrimaryImage(
+            Product product,
+            ProductData data
+    ) {
+
+        List<ProductImage> images = entityManager.createQuery(
+                        "SELECT pi FROM ProductImage pi " +
+                                "WHERE pi.product = :product",
+                        ProductImage.class
+                )
+                .setParameter("product", product)
+                .getResultList();
+
+        ProductImage primaryImage = null;
+
+        // Find an existing record with the same URL.
+        for (ProductImage image : images) {
+
+            if (data.imageUrl().equals(image.getImageUrl())) {
+                primaryImage = image;
+                break;
+            }
+        }
+
+        boolean inserted = false;
+
+        // Insert only if this image URL does not already exist.
+        if (primaryImage == null) {
+
+            primaryImage = new ProductImage();
+            primaryImage.setProduct(product);
+            primaryImage.setImageUrl(data.imageUrl());
+            primaryImage.setAltText(data.name());
+            primaryImage.setDisplayOrder(0);
+
+            entityManager.persist(primaryImage);
+
+            inserted = true;
+        }
+
+        // Make this the product's primary image.
+        // Demote any previously primary images.
+        for (ProductImage image : images) {
+            image.setPrimary(false);
+        }
+
+        primaryImage.setPrimary(true);
+        primaryImage.setDisplayOrder(0);
+        primaryImage.setAltText(data.name());
+
+        return inserted;
     }
 
     private Map<String, Category> loadCategories(
@@ -268,6 +337,7 @@ public class DemoDataLoader implements CommandLineRunner {
             String categorySlug,
             BigDecimal basePrice,
             boolean featured,
+            String imageUrl,
             List<VariantData> variants
     ) {}
 

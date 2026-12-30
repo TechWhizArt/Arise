@@ -1,27 +1,32 @@
-
 import AnnouncementBar from './components/layout/AnnouncementBar'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer.jsx'
 import AppRoutes from './routes/AppRoutes.jsx'
+import SideCart from './components/cart/SideCart.jsx'
+import { CartProvider } from './context/CartContext.jsx'
 
 import './styles/header.css'
 import './styles/products.css'
 
 function App() {
     return (
-        <div className="storefront">
+        <CartProvider>
+            <div className="storefront">
 
-            <AnnouncementBar />
+                <AnnouncementBar />
 
-            <Header />
+                <Header />
 
-            <main id="main-content">
-                <AppRoutes />
-            </main>
+                <main id="main-content">
+                    <AppRoutes />
+                </main>
 
-            <Footer />
+                <Footer />
 
-        </div>
+                <SideCart onCheckout={(items) => console.log(items)} />
+
+            </div>
+        </CartProvider>
     )
 }
 

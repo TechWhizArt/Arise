@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import Navigation from './Navigation'
 import MegaMenu from './MegaMenu'
 import { getNavigation } from '../../services/navigationService'
+import { useCart } from '../../context/CartContext.jsx'
 
 function Icon({ name }) {
     const common = {
@@ -42,6 +43,7 @@ function Icon({ name }) {
 }
 
 function Header() {
+    const { openCart, count } = useCart()
     const [menus, setMenus] = useState([])
     const [activeMenu, setActiveMenu] = useState(null)
     const [mobileOpen, setMobileOpen] = useState(false)
@@ -102,10 +104,10 @@ function Header() {
                         <Icon name="search" />
                     </a>
 
-                    <a href="/cart" aria-label="Shopping bag" className="cart-action">
+                    <button type="button" aria-label="Shopping bag" className="cart-action" onClick={openCart}>
                         <Icon name="bag" />
-                        <span className="cart-count">0</span>
-                    </a>
+                        <span className="cart-count">{count}</span>
+                    </button>
 
                     <button
                         type="button"

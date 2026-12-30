@@ -20,16 +20,11 @@ public class NavigationService {
                         new NavigationGroup(
                                 "CATEGORIES",
                                 List.of(
-                                        new NavigationLink("Tanks", "/collections/men/tanks"),
-                                        new NavigationLink("Shirts", "/collections/men/shirts"),
-                                        new NavigationLink("Compressions", "/collections/men/compressions"),
-                                        new NavigationLink("Longsleeves", "/collections/men/longsleeves"),
-                                        new NavigationLink("Shorts", "/collections/men/shorts"),
-                                        new NavigationLink("Pants / Jeans", "/collections/men/pants"),
-                                        new NavigationLink("Hoodies / Jackets", "/collections/men/hoodies"),
-                                        new NavigationLink("Joggers / Sweats", "/collections/men/joggers"),
-                                        new NavigationLink("Accessories", "/collections/men/accessories"),
-                                        new NavigationLink("Shop All", "/collections/men")
+                                        new NavigationLink("All", "/collections/men/tanks"),
+                                        new NavigationLink("Compressions", "/collections/men/shirts"),
+                                        new NavigationLink("Hoodies", "/collections/men/compressions"),
+                                        new NavigationLink("Joggers", "/collections/men/longsleeves"),
+                                        new NavigationLink("Shorts", "/collections/men/shorts")
                                 )
                         ),
 
@@ -65,16 +60,11 @@ public class NavigationService {
                         new NavigationGroup(
                                 "CATEGORIES",
                                 List.of(
-                                        new NavigationLink("Sports Bras", "/collections/women/bras"),
-                                        new NavigationLink("Tops", "/collections/women/tops"),
-                                        new NavigationLink("Bodysuits / Dresses", "/collections/women/bodysuits"),
-                                        new NavigationLink("Shorts / Skirts", "/collections/women/shorts"),
-                                        new NavigationLink("Leggings", "/collections/women/leggings"),
-                                        new NavigationLink("Joggers / Pants", "/collections/women/pants"),
-                                        new NavigationLink("Outerwear", "/collections/women/outerwear"),
-                                        new NavigationLink("Matching Sets", "/collections/women/sets"),
-                                        new NavigationLink("Accessories", "/collections/women/accessories"),
-                                        new NavigationLink("Shop All", "/collections/women")
+                                        new NavigationLink("All", "/collections/women/tanks"),
+                                        new NavigationLink("Compressions", "/collections/women/shirts"),
+                                        new NavigationLink("Hoodies", "/collections/women/compressions"),
+                                        new NavigationLink("Joggers", "/collections/women/longsleeves"),
+                                        new NavigationLink("Shorts", "/collections/women/shorts")
                                 )
                         ),
 

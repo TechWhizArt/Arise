@@ -228,7 +228,14 @@ button {
 .sale-link {
     color: #c12828;
 }
-
+button.cart-action {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
 
 /* ==============================
    MEGA MENU

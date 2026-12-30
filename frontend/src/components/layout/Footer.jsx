@@ -17,11 +17,11 @@ const footerSections = [
     {
         title: 'SHOP WITH US',
         links: [
-            { label: 'Search', path: '/search' },
-            { label: 'All Products', path: '/products' },
-            { label: 'For Him Lookbook', path: '/lookbook/men' },
-            { label: 'For Her Lookbook', path: '/lookbook/women' },
-            { label: 'Shipping Protection', path: '/shipping-protection' },
+            { label: 'Latest Drop', path: '/' },
+            { label: 'Compression', path: '/' },
+            { label: 'Hoodies', path: '/' },
+            { label: 'Joggers', path: '/' },
+            { label: 'henleys', path: '/' },
         ],
     },
     {

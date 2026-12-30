@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { getProducts } from '../../services/productService'
+import ColorSelector from '../product/ColorSelector'
+import { getColors, getSizes, inStock } from '../../data/variants'
 import '../../styles/products.css'
 
 const BACKEND_URL =
@@ -17,49 +19,64 @@ function useFallback(event) {
     event.currentTarget.src = '/placeholder-product.png'
 }
 
-function ProductView({ product, onAddToCart }) {
-    const colors = product.colors ?? []
-    const sizes = product.sizes ?? []
-    const chart = product.sizeChart ?? []
+function ProductInfo() {
+    return (
+        <>
+            <ul className="shop-perks">
+                <li>🚚 Free shipping across India on orders over ₹1,999. Ships in 1–2 business days.</li>
+                <li>📅 7-day returns and size exchanges.</li>
+            </ul>
 
+            <details className="shop-accordion" open>
+                <summary>Shipping &amp; returns</summary>
+                <p>
+                    Orders ship in 1–2 business days and usually arrive in 3–7
+                    business days. Free shipping over ₹1,999, otherwise ₹99.
+                </p>
+                <p>
+                    Unworn items with tags can be returned or exchanged within
+                    7 days. <Link to="/refund-policy">Read the refund policy</Link>.
+                </p>
+            </details>
+        </>
+    )
+}
+
+function ProductView({ product, onAddToCart }) {
+    const colors = getColors(product)
     const [color, setColor] = useState(colors[0])
     const [size, setSize] = useState('')
     const [active, setActive] = useState(0)
-    const [showChart, setShowChart] = useState(false)
     const [message, setMessage] = useState('')
 
-    const photos = color?.images?.length ? color.images
-        : product.images?.length ? product.images
-            : [product.imageUrl]
+    const photos = color.images?.length ? color.images : [product.imageUrl]
     const stars = Math.round(product.averageRating ?? 0)
 
-    function addToCart() {
-        if (sizes.length && !size) return setMessage('Select a size first.')
-        if (!onAddToCart) return setMessage('Cart is not connected yet.')
-        onAddToCart({ ...product, color: color?.name, size, quantity: 1 })
-        setMessage('Added to cart.')
+    function selectColor(next) {
+        setColor(next)
+        setSize('')
+        setActive(0)
+        setMessage('')
     }
 
-    const details = [
-        ['Material', product.material],
-        ['Fabric weight', product.fabricWeight],
-        ['Fit', product.fit],
-        ['Design', product.description],
-    ]
+    function addToCart() {
+        if (!size) return setMessage('Select a size first.')
+        if (!onAddToCart) return setMessage('Cart is not connected yet.')
+        onAddToCart({ ...product, color: color.name, size, quantity: 1 })
+        setMessage('Added to cart.')
+    }
 
     return (
         <section className="shop-detail">
             <div className="shop-gallery">
-                <img className="shop-gallery__main" alt={product.name}
+                <img className="shop-gallery__main" alt={`${product.name} in ${color.name}`}
                      src={getImageUrl(photos[active])} onError={useFallback} />
 
                 {photos.length > 1 && (
                     <div className="shop-thumbs">
                         {photos.map((photo, i) => (
-                            <button key={photo + i} type="button"
-                                    aria-label={`Photo ${i + 1}`}
-                                    aria-pressed={i === active}
-                                    onClick={() => setActive(i)}>
+                            <button key={photo} type="button" aria-label={`Photo ${i + 1}`}
+                                    aria-pressed={i === active} onClick={() => setActive(i)}>
                                 <img src={getImageUrl(photo)} alt="" onError={useFallback} />
                             </button>
                         ))}
@@ -78,68 +95,33 @@ function ProductView({ product, onAddToCart }) {
                 </p>
                 <hr />
 
-                {colors.length > 0 && (
-                    <>
-                        <p>Color: {color.name}</p>
-                        <div className="shop-swatches">
-                            {colors.map((c) => (
-                                <button key={c.name} type="button" className="shop-swatch"
-                                        style={{ '--swatch': c.hex }} aria-label={c.name}
-                                        aria-pressed={c.name === color.name}
-                                        onClick={() => { setColor(c); setActive(0) }} />
-                            ))}
-                        </div>
-                    </>
-                )}
+                <p>Color: {color.name}</p>
+                <ColorSelector colors={colors} selected={color} onSelect={selectColor} />
 
-                {sizes.length > 0 && (
-                    <>
-                        <p>Size:</p>
-                        <div className="shop-sizes">
-                            {sizes.map((s) => (
-                                <button key={s} type="button" className="shop-size"
-                                        aria-pressed={s === size}
-                                        onClick={() => { setSize(s); setMessage('') }}>
-                                    {s}
-                                </button>
-                            ))}
-                        </div>
-                    </>
-                )}
-
-                {chart.length > 0 && (
-                    <>
-                        <button type="button" className="shop-link"
-                                onClick={() => setShowChart(!showChart)}>
-                            Size chart
+                <p>Size:</p>
+                <div className="shop-sizes">
+                    {getSizes(product).map((s) => (
+                        <button key={s} type="button" className="shop-size"
+                                aria-pressed={s === size}
+                                disabled={!inStock(product, color.name, s)}
+                                onClick={() => { setSize(s); setMessage('') }}>
+                            {s}
                         </button>
-                        {showChart && (
-                            <table className="shop-chart">
-                                <thead>
-                                <tr><th>Size</th><th>Length</th><th>Chest</th></tr>
-                                </thead>
-                                <tbody>
-                                {chart.map((row) => (
-                                    <tr key={row.size}>
-                                        <td>{row.size}</td>
-                                        <td>{row.length}</td>
-                                        <td>{row.chest}</td>
-                                    </tr>
-                                ))}
-                                </tbody>
-                            </table>
-                        )}
-                    </>
-                )}
+                    ))}
+                </div>
+                <small>Crossed-out sizes are sold out in this color.</small>
 
                 <button type="button" className="shop-add" onClick={addToCart}>
                     Add to cart
                 </button>
                 <p role="status">{message}</p>
 
-                {details.map(([label, value]) => value && (
-                    <p key={label}><b>{label}:</b> {value}</p>
-                ))}
+                <details className="shop-accordion" open>
+                    <summary>Description</summary>
+                    <p>{product.description || 'Product details coming soon.'}</p>
+                </details>
+
+                <ProductInfo />
             </div>
         </section>
     )
