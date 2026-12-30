@@ -1,4 +1,4 @@
-package com.arise.backend; // Your actual package may be different
+package com.arise;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

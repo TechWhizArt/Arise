@@ -1,25 +1,28 @@
+
 import AnnouncementBar from './components/layout/AnnouncementBar'
 import Header from './components/layout/Header'
-
-import './styles/header.css'
-import Footer from "./components/layout/Footer.jsx";
+import Footer from './components/layout/Footer.jsx'
 import AppRoutes from './routes/AppRoutes.jsx'
 
+import './styles/header.css'
+import './styles/products.css'
+
 function App() {
-  return (
-      <div className="storefront">
+    return (
+        <div className="storefront">
 
-        <AnnouncementBar />
+            <AnnouncementBar />
 
-        <Header />
+            <Header />
 
-        <main id="main-content">
-          <AppRoutes />
-        </main>
-        <Footer />
+            <main id="main-content">
+                <AppRoutes />
+            </main>
 
-      </div>
-  )
+            <Footer />
+
+        </div>
+    )
 }
 
 export default App

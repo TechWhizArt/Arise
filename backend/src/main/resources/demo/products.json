@@ -1,0 +1,390 @@
+
+{
+  "categories": [
+    {
+      "name": "Men",
+      "slug": "men",
+      "description": "Men's clothing collection"
+    },
+    {
+      "name": "Women",
+      "slug": "women",
+      "description": "Women's clothing collection"
+    },
+    {
+      "name": "Compression",
+      "slug": "men-compression",
+      "description": "Men's compression wear",
+      "parentSlug": "men"
+    },
+    {
+      "name": "Hoodies",
+      "slug": "men-hoodies",
+      "description": "Men's hoodies and sweatshirts",
+      "parentSlug": "men"
+    },
+    {
+      "name": "Joggers",
+      "slug": "men-joggers",
+      "description": "Men's joggers",
+      "parentSlug": "men"
+    },
+    {
+      "name": "Henleys",
+      "slug": "men-henleys",
+      "description": "Men's henley shirts",
+      "parentSlug": "men"
+    },
+    {
+      "name": "Inners",
+      "slug": "men-inners",
+      "description": "Men's innerwear",
+      "parentSlug": "men"
+    },
+    {
+      "name": "Compression",
+      "slug": "women-compression",
+      "description": "Women's compression wear",
+      "parentSlug": "women"
+    },
+    {
+      "name": "Hoodies",
+      "slug": "women-hoodies",
+      "description": "Women's hoodies and sweatshirts",
+      "parentSlug": "women"
+    },
+    {
+      "name": "Joggers",
+      "slug": "women-joggers",
+      "description": "Women's joggers",
+      "parentSlug": "women"
+    },
+    {
+      "name": "Henleys",
+      "slug": "women-henleys",
+      "description": "Women's henley shirts",
+      "parentSlug": "women"
+    },
+    {
+      "name": "Inners",
+      "slug": "women-inners",
+      "description": "Women's innerwear",
+      "parentSlug": "women"
+    }
+  ],
+  "products": [
+    {
+      "name": "Essential Compression T-Shirt",
+      "slug": "essential-compression-tshirt",
+      "description": "A lightweight compression t-shirt designed for everyday training and movement.",
+      "brand": "Arise",
+      "gender": "MEN",
+      "categorySlug": "men-compression",
+      "basePrice": 899.00,
+      "featured": true,
+      "variants": [
+        {
+          "sku": "AR-MCT-BLK-S",
+          "color": "Black",
+          "size": "S",
+          "price": 899.00,
+          "stock": 12
+        },
+        {
+          "sku": "AR-MCT-BLK-M",
+          "color": "Black",
+          "size": "M",
+          "price": 899.00,
+          "stock": 18
+        },
+        {
+          "sku": "AR-MCT-BLK-L",
+          "color": "Black",
+          "size": "L",
+          "price": 899.00,
+          "stock": 10
+        },
+        {
+          "sku": "AR-MCT-WHT-M",
+          "color": "White",
+          "size": "M",
+          "price": 899.00,
+          "stock": 8
+        },
+        {
+          "sku": "AR-MCT-WHT-L",
+          "color": "White",
+          "size": "L",
+          "price": 899.00,
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "name": "Oversized Essential Hoodie",
+      "slug": "oversized-essential-hoodie",
+      "description": "A relaxed-fit hoodie made for comfort and everyday styling.",
+      "brand": "Arise",
+      "gender": "MEN",
+      "categorySlug": "men-hoodies",
+      "basePrice": 1499.00,
+      "featured": true,
+      "variants": [
+        {
+          "sku": "AR-MH-BLK-M",
+          "color": "Black",
+          "size": "M",
+          "price": 1499.00,
+          "stock": 10
+        },
+        {
+          "sku": "AR-MH-BLK-L",
+          "color": "Black",
+          "size": "L",
+          "price": 1499.00,
+          "stock": 15
+        },
+        {
+          "sku": "AR-MH-GRY-M",
+          "color": "Grey",
+          "size": "M",
+          "price": 1499.00,
+          "stock": 8
+        },
+        {
+          "sku": "AR-MH-GRY-XL",
+          "color": "Grey",
+          "size": "XL",
+          "price": 1499.00,
+          "stock": 6
+        },
+        {
+          "sku": "AR-MH-NVY-L",
+          "color": "Navy Blue",
+          "size": "L",
+          "price": 1599.00,
+          "stock": 9
+        }
+      ]
+    },
+    {
+      "name": "Everyday Tapered Joggers",
+      "slug": "everyday-tapered-joggers",
+      "description": "Comfortable tapered joggers suitable for workouts and casual wear.",
+      "brand": "Arise",
+      "gender": "MEN",
+      "categorySlug": "men-joggers",
+      "basePrice": 1199.00,
+      "featured": true,
+      "variants": [
+        {
+          "sku": "AR-MJ-BLK-S",
+          "color": "Black",
+          "size": "S",
+          "price": 1199.00,
+          "stock": 10
+        },
+        {
+          "sku": "AR-MJ-BLK-M",
+          "color": "Black",
+          "size": "M",
+          "price": 1199.00,
+          "stock": 14
+        },
+        {
+          "sku": "AR-MJ-GRY-M",
+          "color": "Grey",
+          "size": "M",
+          "price": 1199.00,
+          "stock": 8
+        },
+        {
+          "sku": "AR-MJ-GRY-L",
+          "color": "Grey",
+          "size": "L",
+          "price": 1199.00,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "name": "Classic Cotton Henley",
+      "slug": "classic-cotton-henley",
+      "description": "A classic cotton henley with a comfortable regular fit.",
+      "brand": "Arise",
+      "gender": "MEN",
+      "categorySlug": "men-henleys",
+      "basePrice": 999.00,
+      "featured": false,
+      "variants": [
+        {
+          "sku": "AR-MHE-BLK-M",
+          "color": "Black",
+          "size": "M",
+          "price": 999.00,
+          "stock": 12
+        },
+        {
+          "sku": "AR-MHE-BLK-L",
+          "color": "Black",
+          "size": "L",
+          "price": 999.00,
+          "stock": 9
+        },
+        {
+          "sku": "AR-MHE-OLV-M",
+          "color": "Olive",
+          "size": "M",
+          "price": 999.00,
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "name": "Women's Performance Compression Top",
+      "slug": "womens-performance-compression-top",
+      "description": "A stretchable performance top designed for active days and workouts.",
+      "brand": "Arise",
+      "gender": "WOMEN",
+      "categorySlug": "women-compression",
+      "basePrice": 849.00,
+      "featured": true,
+      "variants": [
+        {
+          "sku": "AR-WCT-BLK-XS",
+          "color": "Black",
+          "size": "XS",
+          "price": 849.00,
+          "stock": 10
+        },
+        {
+          "sku": "AR-WCT-BLK-S",
+          "color": "Black",
+          "size": "S",
+          "price": 849.00,
+          "stock": 12
+        },
+        {
+          "sku": "AR-WCT-WHT-S",
+          "color": "White",
+          "size": "S",
+          "price": 849.00,
+          "stock": 8
+        },
+        {
+          "sku": "AR-WCT-WHT-M",
+          "color": "White",
+          "size": "M",
+          "price": 849.00,
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "name": "Women's Relaxed Fit Hoodie",
+      "slug": "womens-relaxed-fit-hoodie",
+      "description": "A soft relaxed-fit hoodie for casual everyday comfort.",
+      "brand": "Arise",
+      "gender": "WOMEN",
+      "categorySlug": "women-hoodies",
+      "basePrice": 1399.00,
+      "featured": true,
+      "variants": [
+        {
+          "sku": "AR-WH-BLK-S",
+          "color": "Black",
+          "size": "S",
+          "price": 1399.00,
+          "stock": 10
+        },
+        {
+          "sku": "AR-WH-BLK-M",
+          "color": "Black",
+          "size": "M",
+          "price": 1399.00,
+          "stock": 12
+        },
+        {
+          "sku": "AR-WH-PNK-S",
+          "color": "Pink",
+          "size": "S",
+          "price": 1399.00,
+          "stock": 7
+        },
+        {
+          "sku": "AR-WH-PNK-M",
+          "color": "Pink",
+          "size": "M",
+          "price": 1399.00,
+          "stock": 9
+        }
+      ]
+    },
+    {
+      "name": "Women's Everyday Joggers",
+      "slug": "womens-everyday-joggers",
+      "description": "Versatile joggers with a comfortable fit for daily wear.",
+      "brand": "Arise",
+      "gender": "WOMEN",
+      "categorySlug": "women-joggers",
+      "basePrice": 1099.00,
+      "featured": false,
+      "variants": [
+        {
+          "sku": "AR-WJ-BLK-XS",
+          "color": "Black",
+          "size": "XS",
+          "price": 1099.00,
+          "stock": 8
+        },
+        {
+          "sku": "AR-WJ-BLK-S",
+          "color": "Black",
+          "size": "S",
+          "price": 1099.00,
+          "stock": 12
+        },
+        {
+          "sku": "AR-WJ-GRY-S",
+          "color": "Grey",
+          "size": "S",
+          "price": 1099.00,
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "name": "Women's Classic Henley",
+      "slug": "womens-classic-henley",
+      "description": "A minimal henley top with a soft cotton feel.",
+      "brand": "Arise",
+      "gender": "WOMEN",
+      "categorySlug": "women-henleys",
+      "basePrice": 899.00,
+      "featured": false,
+      "variants": [
+        {
+          "sku": "AR-WHE-WHT-XS",
+          "color": "White",
+          "size": "XS",
+          "price": 899.00,
+          "stock": 8
+        },
+        {
+          "sku": "AR-WHE-WHT-S",
+          "color": "White",
+          "size": "S",
+          "price": 899.00,
+          "stock": 10
+        },
+        {
+          "sku": "AR-WHE-BLK-S",
+          "color": "Black",
+          "size": "S",
+          "price": 899.00,
+          "stock": 9
+        }
+      ]
+    }
+  ]
+}

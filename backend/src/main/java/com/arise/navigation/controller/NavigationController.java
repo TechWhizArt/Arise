@@ -1,7 +1,7 @@
-package com.arise.backend.navigation.controller;
+package com.arise.navigation.controller;
 
-import com.arise.backend.navigation.dto.NavigationMenu;
-import com.arise.backend.navigation.service.NavigationService;
+import com.arise.navigation.dto.NavigationMenu;
+import com.arise.navigation.service.NavigationService;
 
 import org.springframework.web.bind.annotation.*;
 

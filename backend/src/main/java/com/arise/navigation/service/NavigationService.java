@@ -1,8 +1,8 @@
-package com.arise.backend.navigation.service;
+package com.arise.navigation.service;
 
-import com.arise.backend.navigation.dto.NavigationGroup;
-import com.arise.backend.navigation.dto.NavigationLink;
-import com.arise.backend.navigation.dto.NavigationMenu;
+import com.arise.navigation.dto.NavigationGroup;
+import com.arise.navigation.dto.NavigationLink;
+import com.arise.navigation.dto.NavigationMenu;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

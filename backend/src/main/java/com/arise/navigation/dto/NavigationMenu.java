@@ -1,4 +1,4 @@
-package com.arise.backend.navigation.dto;
+package com.arise.navigation.dto;
 
 import java.util.List;
 

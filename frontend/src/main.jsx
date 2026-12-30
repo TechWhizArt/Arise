@@ -7,7 +7,7 @@ import './styles/variables.css'
 import './styles/global.css'
 import './styles/header.css'
 import './styles/home.css'
-import './styles/product.css'
+import './styles/products.css'
 import './styles/footer.css'
 
 import App from './App.jsx'
