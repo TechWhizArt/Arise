@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-
+import { Link } from 'react-router-dom'
 import Navigation from './Navigation'
 import MegaMenu from './MegaMenu'
 import { getNavigation } from '../../services/navigationService'
 import { useCart } from '../../context/CartContext.jsx'
+
 
 function Icon({ name }) {
     const common = {
@@ -96,9 +97,9 @@ function Header() {
 
                 <div className="header-actions">
 
-                    <a href="/account" aria-label="My account">
+                    <Link to="/login" aria-label="Create account">
                         <Icon name="user" />
-                    </a>
+                    </Link>
 
                     <a href="/search" aria-label="Search">
                         <Icon name="search" />

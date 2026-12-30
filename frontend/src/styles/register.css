@@ -1,0 +1,208 @@
+
+/* Authentication Pages */
+
+.register-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background-color: #fafafa;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+}
+
+/* Header */
+
+.register-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.register-logo {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #111111;
+    text-decoration: none;
+}
+
+.register-header h1 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #171717;
+    margin: 0 0 10px;
+}
+
+.register-header p {
+    font-size: 14px;
+    color: #777777;
+    margin: 0;
+}
+
+/* Form */
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333333;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    outline: none;
+    font-size: 14px;
+    color: #222222;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #222222;
+}
+
+.form-group input::placeholder {
+    color: #aaaaaa;
+}
+
+/* Show Password */
+
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555555;
+    cursor: pointer;
+}
+
+.show-password input {
+    accent-color: #171717;
+    cursor: pointer;
+}
+
+/* Buttons */
+
+.register-submit,
+.google-signin {
+    width: 100%;
+    height: 47px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.register-submit {
+    border: 1px solid #171717;
+    background: #171717;
+    color: #ffffff;
+}
+
+.register-submit:hover {
+    background: #333333;
+}
+
+/* Divider */
+
+.register-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 25px 0;
+    color: #999999;
+    font-size: 12px;
+}
+
+.register-divider::before,
+.register-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e5e5e5;
+}
+
+/* Google Button */
+
+.google-signin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    color: #333333;
+}
+
+.google-signin:hover {
+    background: #f8f8f8;
+    border-color: #bbbbbb;
+}
+
+.google-signin img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+/* Footer */
+
+.register-footer {
+    margin: 27px 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: #777777;
+}
+
+.register-footer a {
+    color: #171717;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .register-page {
+        padding: 35px 15px;
+    }
+
+    .register-container {
+        padding: 28px 22px;
+    }
+
+    .register-header h1 {
+        font-size: 22px;
+    }
+}
